@@ -34,3 +34,6 @@ public class ForwardKinematics {
 		// TODO: Implemente este método
 	}
 }
+
+
+//SOY TONTO
