@@ -56,12 +56,14 @@ public class SkeletonPanel extends JPanel {
 	}
 
 	private void drawSkeleton(Graphics g, double parentX, double parentY, Node node) {
-		// TODO: Ponga comentarios en este método
+		// Dibuja lo que es el círculo
 		g.fillOval((int) node.getX() - 4, (int) node.getY() - 4, 8, 8);
+		//Une el punto padre con el punto hijo
 		g.drawLine((int) parentX, (int) parentY, (int) node.getX(), (int) node.getY());
 		if (node.getChildren().size() == 0) {
 			return;
 		}
+		//Revisa la lista de hijos y realiza el mismo métodos hasta llegar a los nodos que no tienen hijos
 		for (Node child : node.getChildren()) {
 			drawSkeleton(g, node.getX(), node.getY(), child);
 		}
