@@ -31,7 +31,32 @@ public class ForwardKinematics {
 
 	// Private helper method that implements the recursive algorithm
 	private static Node computePositions(Segment link, double baseX, double baseY, double accumulatedAngle) {
+		
 		// TODO: Implemente este método
+		
+		long startTime = System.nanoTime();
+
+		Node n = new Node(baseX+link.getLength()*Math.cos(link.getAngle()+accumulatedAngle),baseY+link.getLength()*Math.sin(link.getAngle()+accumulatedAngle));
+			
+		//caso base
+		if(link.getChildren()==null) {
+			
+			long runningTime = System.nanoTime() - startTime;
+			System.out.println("Tiempo de computePositions para un segmento con "
+			+ link.getChildren().size() + " hijos: "
+			+ runningTime + " nanosegundos");
+			return n;
+		}
+		//paso recursivo
+		for(Segment s: link.getChildren()) {
+			
+			n.addChild(computePositions(s,n.getX(),n.getY(),link.getAngle()+accumulatedAngle));
+		}
+		long runningTime = System.nanoTime() - startTime;
+		System.out.println("Tiempo de computePositions para un segmento con "
+		+ link.getChildren().size() + " hijos: "
+		+ runningTime + " nanosegundos");
+		return n;
 	}
 }
 

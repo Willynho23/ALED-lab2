@@ -2,6 +2,7 @@ package es.upm.aled.lab2.gui;
 
 import java.awt.Graphics;
 
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import es.upm.aled.lab2.kinematics.*;

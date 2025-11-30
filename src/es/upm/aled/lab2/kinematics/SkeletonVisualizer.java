@@ -33,7 +33,7 @@ public class SkeletonVisualizer {
 		// Hip (root)
 		Segment hip = new Segment(0, Math.toRadians(0));
 		// Torso
-		Segment torso = new Segment(120, Math.toRadians(-90)); // Upwards, in screen coordinates, Y is down
+		Segment torso = new Segment(160, Math.toRadians(-90)); // Upwards, in screen coordinates, Y is down
 		hip.addChild(torso);
 		// Neck
 		Segment neck = new Segment(40, Math.toRadians(0));
@@ -45,8 +45,10 @@ public class SkeletonVisualizer {
 		torso.addChild(rightUpperArm);
 		Segment leftForearm = new Segment(70, Math.toRadians(-20));
 		Segment rightForearm = new Segment(70, Math.toRadians(20));
+		
 		leftUpperArm.addChild(leftForearm);
 		rightUpperArm.addChild(rightForearm);
+		
 		// Legs
 		Segment leftThigh = new Segment(100, Math.toRadians(120));
 		Segment rightThigh = new Segment(100, Math.toRadians(60));

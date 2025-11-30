@@ -36,6 +36,7 @@ public class Segment {
 	public void addChild(Segment child) {
 		
 		if(children.contains(child)) {
+			
 			System.out.println("No puedes añadir un segmento que ya se encuentra en la lista de hijos");		
 		}
 		
